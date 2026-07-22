@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aarohi Gautam | Baklol</title>
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="netflix-dark">
+
+    <!-- INTRO TUDUM ANIMATION SCREEN -->
+    <div id="intro-screen" class="intro-screen">
+        <div class="netflix-intro-wrapper">
+            <div class="netflix-letter-container">
+                <span class="netflix-letter">A</span>
+            </div>
+            <div class="netflix-spectrum-overlay">
+                <div class="spectrum-line s1"></div>
+                <div class="spectrum-line s2"></div>
+                <div class="spectrum-line s3"></div>
+                <div class="spectrum-line s4"></div>
+                <div class="spectrum-line s5"></div>
+                <div class="spectrum-line s6"></div>
+                <div class="spectrum-line s7"></div>
+                <div class="spectrum-line s8"></div>
+                <div class="spectrum-line s9"></div>
+                <div class="spectrum-line s10"></div>
+                <div class="spectrum-line s11"></div>
+                <div class="spectrum-line s12"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO PLAYER CONTROLLER -->
+    <div class="audio-control-widget active" id="audio-widget">
+        <div class="visualizer" id="visualizer">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+        <button id="toggle-audio-btn" class="audio-btn" aria-label="Toggle Background Music">
+            <i class="fa-solid fa-volume-xmark" id="audio-icon"></i>
+            <span class="audio-text">Muted</span>
+        </button>
+    </div>
+
+    <!-- MAIN INTERFACE -->
+    <div id="main-content" class="main-content">
+
+        <!-- HEADER / NAVIGATION -->
+        <header class="netflix-header" id="navbar">
+            <div class="left-nav">
+                <h1 class="logo-brand">BAKLOL</h1>
+                <nav class="nav-links">
+                    <a href="#hero" class="active">Home</a>
+                    <a href="#season-1" class="nav-season-link" data-season="1">Ages 0-5</a>
+                    <a href="#season-2" class="nav-season-link" data-season="2">Ages 6-12</a>
+                    <a href="#season-3" class="nav-season-link" data-season="3">Ages 13-16</a>
+                    <a href="#season-4" class="nav-season-link" data-season="4">Age 17</a>
+                    <a href="#season-5" class="nav-season-link" data-season="5">Future</a>
+                    <a href="#bonus">Bonus</a>
+                    <a href="#finale-trigger">Grand Finale</a>
+                </nav>
+            </div>
+            <div class="right-nav">
+                <button class="icon-btn search-btn"><i class="fa-solid fa-search"></i></button>
+                <div class="kids-badge">KITTU</div>
+                <button class="icon-btn"><i class="fa-solid fa-bell"></i></button>
+                <div class="profile-avatar" id="avatar-trigger">
+                    <img src="assets/sister_sunglasses.png" alt="Aarohi profile" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80'">
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="hero-banner">
+            <div class="hero-backdrop-container">
+                <div class="hero-backdrop" id="hero-bg"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            
+            <div class="hero-info">
+                <div class="original-tag">
+                    <span class="n-symbol">A</span> ORIGINAL SERIES
+                </div>
+                <h1 class="hero-title">Aarohi Gautam</h1>
+                
+                <div class="meta-row">
+                    <span class="rating-match">99% Match</span>
+                    <span class="meta-year">2026</span>
+                    <span class="meta-badge">17+ / Sweet Seventeen</span>
+                    <span class="meta-seasons">5 Seasons</span>
+                    <span class="meta-badge quality">Ultra HD 4K</span>
+                    <span class="meta-badge audio-tech">Dolby Atmos</span>
+                </div>
+                
+                <p class="hero-description">
+                    There is a four-year age gap between us, but you act somewhat like my mumma. I don't remember how I felt when you were born, but I feel that I deserved a younger sister just like you. You always tell me that I treat my "self-made" sisters better, but I'm not always there for them, whereas for you, I always am. I may not show you the love, but I do, because you are not just my little sissy, but the heartbeat of our family. <span class="highlight-love">We love you! ❤️</span>
+                </p>
+                
+                <div class="hero-actions">
+                    <button class="btn btn-play" id="btn-watch-now">
+                        <i class="fa-solid fa-play"></i> Watch Now
+                    </button>
+                    <button class="btn btn-rsvp" id="btn-hero-rsvp">
+                        <i class="fa-solid fa-ticket-simple"></i> RSVP & Info
+                    </button>
+                    <button class="btn btn-info" id="btn-favorites">
+                        <i class="fa-solid fa-heart"></i> Add to Favorites
+                    </button>
+                    <div class="favorite-toast" id="favorite-toast">❤️ Added to Kittu's Favorites!</div>
+                </div>
+
+                <div class="rating-banner">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="rating-text">⭐ 10/10 Family Favorite</span>
+                </div>
+            </div>
+
+            <!-- Scroll prompt -->
+            <div class="scroll-down-hint">
+                <span>Explore Seasons</span>
+                <i class="fa-solid fa-chevron-down animate-bounce"></i>
+            </div>
+        </section>
+
+        <!-- WRAPPER FOR EPISODES & DETAILS (REVEALED AFTER WATCH NOW) -->
+        <div id="episodes-content" class="hidden">
+
+        <!-- SEASONS SECTION -->
+        <section id="seasons" class="seasons-section">
+            <h2 class="section-title">Browse Seasons</h2>
+            
+            <div class="seasons-tab-bar">
+                <button class="season-tab active" data-season="1">Season 1: Childhood (Ages 0-5)</button>
+                <button class="season-tab" data-season="2">Season 2: School Days (Ages 6-12)</button>
+                <button class="season-tab" data-season="3">Season 3: The Teenage Years (Ages 13-16)</button>
+                <button class="season-tab" data-season="4">Season 4: Sweet 17 (Entering Adulthood)</button>
+                <button class="season-tab" data-season="5">Season 5: Age 17 & Beyond <span class="tab-interactive-badge">Interactive</span></button>
+            </div>
+
+            <!-- Season Panels Container -->
+            <div class="seasons-container">
+                <!-- SEASON 1 -->
+                <div class="season-panel active" id="season-panel-1">
+                    <div class="season-intro-card">
+                        <div class="season-visual">
+                            <img src="assets/childhood_cover.png" alt="Childhood" onerror="this.src='https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=800&auto=format&fit=crop&q=80'">
+                        </div>
+                        <div class="season-text">
+                            <h3>Season 1: The Childhood Chronicles (Ages 0-5)</h3>
+                            <p>From the first baby steps to the infinite cute mischiefs. Relive the early days when Kittu ruled the house with absolute innocence and pure joy.</p>
+                            <span class="ep-count"><i class="fa-solid fa-circle-play"></i> 5 Episodes</span>
+                        </div>
+                    </div>
+                    <div class="episodes-grid" id="episodes-s1">
+                        <!-- Loaded dynamically from app.js config -->
+                    </div>
+                </div>
+
+                <!-- SEASON 2 -->
+                <div class="season-panel" id="season-panel-2">
+                    <div class="season-intro-card">
+                        <div class="season-visual">
+                            <img src="assets/school_cover.png" alt="School" onerror="this.src='https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=800&auto=format&fit=crop&q=80'">
+                        </div>
+                        <div class="season-text">
+                            <h3>Season 2: The School Adventures (Ages 6-12)</h3>
+                            <p>Books, bells, friends, and test-paper dramas. This is a recap of classroom triumphs, fun bus journeys, and late-night study panic.</p>
+                            <span class="ep-count"><i class="fa-solid fa-circle-play"></i> 3 Episodes</span>
+                        </div>
+                    </div>
+                    <div class="episodes-grid" id="episodes-s2">
+                        <!-- Loaded dynamically from app.js config -->
+                    </div>
+                </div>
+
+                <!-- SEASON 3 -->
+                <div class="season-panel" id="season-panel-3">
+                    <div class="season-intro-card">
+                        <div class="season-visual">
+                            <img src="assets/dream_cover.png" alt="Dreams" onerror="this.src='https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=800&auto=format&fit=crop&q=80'">
+                        </div>
+                        <div class="season-text">
+                            <h3>Season 3: The Teenage Dreamer (Ages 13-16)</h3>
+                            <p>Discover Aarohi's talents, hobbies, and artistic passions. A window into her creative side, and the amazing goals she pursues.</p>
+                            <span class="ep-count"><i class="fa-solid fa-circle-play"></i> 3 Episodes</span>
+                        </div>
+                    </div>
+                    <div class="episodes-grid" id="episodes-s3">
+                        <!-- Loaded dynamically from app.js config -->
+                    </div>
+                </div>
+
+                <!-- SEASON 4 -->
+                <div class="season-panel" id="season-panel-4">
+                    <div class="season-intro-card">
+                        <div class="season-visual">
+                            <img src="assets/birthday_girl.jpg" alt="Family">
+                        </div>
+                        <div class="season-text">
+                            <h3>Season 4: The Heartbeat of Home (Age 17)</h3>
+                            <p>Deep bonds and heartfelt words. What makes Aarohi the absolute heartbeat of our family. Sincere wishes and warm audio notes.</p>
+                            <span class="ep-count"><i class="fa-solid fa-circle-play"></i> 3 Episodes</span>
+                        </div>
+                    </div>
+                    <div class="episodes-grid heart-zone" id="episodes-s4">
+                        <!-- Loaded dynamically from app.js config -->
+                    </div>
+                </div>
+
+                <!-- SEASON 5 -->
+                <div class="season-panel" id="season-panel-5">
+                    <div class="season-galaxy-intro">
+                        <canvas id="galaxy-bg"></canvas>
+                        <div class="galaxy-info-overlay">
+                            <h3>Season 5: Future Seasons (Age 17 & Beyond)</h3>
+                            <p>An interactive universe of starry wishes. Tap the constellation clusters to unveil wishes for Aarohi's incredible future.</p>
+                            <div class="galaxy-click-prompt">Click the glowing cosmic stars to unlock wishes</div>
+                        </div>
+                    </div>
+                    <div class="star-wishes-container" id="episodes-s5">
+                        <!-- Loaded dynamically from app.js config -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INVITATION & RSVP SECTION -->
+        <section id="invitation" class="invitation-section">
+            <h2 class="section-title">The Launch Event (Party Details)</h2>
+            
+            <div class="invitation-row">
+                <!-- Card 1: Date & Time -->
+                <div class="invitation-card">
+                    <div class="card-icon-wrapper"><i class="fa-regular fa-calendar-days"></i></div>
+                    <div class="card-content">
+                        <h3>Release Date & Time</h3>
+                        <p class="highlight-details">Saturday, June 6, 2026</p>
+                        <p>Show starts at 7:00 PM IST. Don't be late for the red carpet premiere!</p>
+                    </div>
+                </div>
+                
+                <!-- Card 2: Venue -->
+                <div class="invitation-card" onclick="window.open('https://maps.google.com/?q=New+Delhi', '_blank')" style="cursor: pointer;">
+                    <div class="card-icon-wrapper"><i class="fa-solid fa-location-dot"></i></div>
+                    <div class="card-content">
+                        <h3>The Premier Venue</h3>
+                        <p class="highlight-details">Gautam Grand Lounge</p>
+                        <p>C-12, Gautam Enclave, New Delhi. <span class="map-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> Map Directions</span></p>
+                    </div>
+                </div>
+                
+                <!-- Card 3: Dress Code -->
+                <div class="invitation-card">
+                    <div class="card-icon-wrapper"><i class="fa-solid fa-shirt"></i></div>
+                    <div class="card-content">
+                        <h3>Dress Code / Theme</h3>
+                        <p class="highlight-details">Red Carpet Glamour</p>
+                        <p>Colors: Netflix Red & Classic Black. Shine bright and stay stylish!</p>
+                    </div>
+                </div>
+                
+                <!-- Card 4: RSVP Now -->
+                <div class="invitation-card action-card" id="rsvp-trigger-card">
+                    <div class="card-icon-wrapper"><i class="fa-solid fa-ticket-simple"></i></div>
+                    <div class="card-content">
+                        <h3>Confirm Attendance</h3>
+                        <p class="highlight-details">RSVP Portal Active</p>
+                        <p>Tap here to get your official entry pass and leave a birthday wish!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SPECIAL BONUS SECTION -->
+        <section id="bonus" class="bonus-section">
+            <div class="bonus-container">
+                <div class="bonus-badge">SPECIAL BONUS EPISODE</div>
+                <h2 class="bonus-title">The Untold Story</h2>
+                <p class="bonus-subtitle">Hilarious Secrets, Inside Jokes, and Sibling Wars</p>
+                <div class="bonus-grid" id="bonus-grid-container">
+                    <!-- Loaded dynamically from app.js config -->
+                </div>
+            </div>
+        </section>
+
+        <!-- RECOMMENDATIONS SECTION -->
+        <section id="recommendations" class="recommendations-section">
+            <h2 class="section-title">Because You Liked Aarohi</h2>
+            
+            <!-- Row 0: Guestbook Reviews Carousel -->
+            <div class="movie-row-container">
+                <h3 class="row-header">Critically Acclaimed (Reviews & Wishes)</h3>
+                <div class="reviews-carousel" id="reviews-carousel-container">
+                    <!-- Loaded dynamically from app.js -->
+                </div>
+            </div>
+            
+            <!-- Row 1: Sibling Favorites Carousel -->
+            <div class="movie-row-container">
+                <h3 class="row-header">Popular on Baklol</h3>
+                <div class="movie-carousel">
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=400&auto=format&fit=crop&q=80" alt="Happiness">
+                        <div class="movie-hover-details">
+                            <div class="movie-meta"><span class="match">99% Match</span> <span class="badge">U/A 13+</span></div>
+                            <div class="movie-tags">Feel-good • Emotional</div>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=400&auto=format&fit=crop&q=80" alt="Success">
+                        <div class="movie-hover-details">
+                            <div class="movie-meta"><span class="match">98% Match</span> <span class="badge">U/A 16+</span></div>
+                            <div class="movie-tags">Inspiring • Motivational</div>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&auto=format&fit=crop&q=80" alt="Adventures">
+                        <div class="movie-hover-details">
+                            <div class="movie-meta"><span class="match">95% Match</span> <span class="badge">U/A 13+</span></div>
+                            <div class="movie-tags">Adventure • Exciting</div>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&auto=format&fit=crop&q=80" alt="Good Health">
+                        <div class="movie-hover-details">
+                            <div class="movie-meta"><span class="match">99% Match</span> <span class="badge">U</span></div>
+                            <div class="movie-tags">Healthy Life • Uplifting</div>
+                        </div>
+                    </div>
+                    <div class="movie-card">
+                        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=400&auto=format&fit=crop&q=80" alt="Endless Smiles">
+                        <div class="movie-hover-details">
+                            <div class="movie-meta"><span class="match">100% Match</span> <span class="badge">U</span></div>
+                            <div class="movie-tags">Comedy • Family</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 2: Top 10 List Carousel -->
+            <div class="movie-row-container">
+                <h3 class="row-header">Top 5 Shows on Baklol Today</h3>
+                <div class="top-10-carousel">
+                    <!-- Card 1 -->
+                    <div class="top-10-card">
+                        <div class="top-10-number-svg">1</div>
+                        <div class="top-10-poster">
+                            <img src="assets/sister_sunglasses.png" alt="Show 1" onerror="this.src='https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&auto=format&fit=crop&q=80'">
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="top-10-card">
+                        <div class="top-10-number-svg">2</div>
+                        <div class="top-10-poster">
+                            <img src="assets/childhood_1.jpg" alt="Show 2" onerror="this.src='https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=400&auto=format&fit=crop&q=80'">
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="top-10-card">
+                        <div class="top-10-number-svg">3</div>
+                        <div class="top-10-poster">
+                            <img src="assets/school_cover.png" alt="Show 3" onerror="this.src='https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=400&auto=format&fit=crop&q=80'">
+                        </div>
+                    </div>
+                    <!-- Card 4 -->
+                    <div class="top-10-card">
+                        <div class="top-10-number-svg">4</div>
+                        <div class="top-10-poster">
+                            <img src="assets/dream_cover.png" alt="Show 4" onerror="this.src='https://images.unsplash.com/photo-1518609878373-06d740f60d8b?w=400&auto=format&fit=crop&q=80'">
+                        </div>
+                    </div>
+                    <!-- Card 5 -->
+                    <div class="top-10-card">
+                        <div class="top-10-number-svg">5</div>
+                        <div class="top-10-poster">
+                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&auto=format&fit=crop&q=80" alt="Show 5">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRE-FINALE CALL TO ACTION -->
+        <section id="finale-trigger" class="finale-trigger-section">
+            <div class="trigger-card">
+                <h2>Ready for the Grand Finale?</h2>
+                <p>We've reached the end of the catalog, but the main feature is just about to begin. Grab your popcorn and hit the button below.</p>
+                <button class="btn-finale-start" id="start-finale-btn">
+                    <i class="fa-solid fa-ticket"></i> Play Grand Finale
+                </button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="netflix-footer">
+            <div class="footer-links">
+                <a href="#">FAQ</a>
+                <a href="#">Help Center</a>
+                <a href="#">Terms of Use</a>
+                <a href="#">Privacy</a>
+                <a href="#">Media Center</a>
+                <a href="#">Contact Us</a>
+            </div>
+            <div class="footer-note">
+                <p>Made with ❤️ by your Brother for the best sister in the world.</p>
+                <p>&copy; 2026 Baklol Entertainment. All rights reserved.</p>
+            </div>
+        </footer>
+
+        </div> <!-- END OF EPISODES CONTENT WRAPPER -->
+
+    </div>
+
+    <!-- MEMORY MODAL DETAILED POPUP -->
+    <div id="memory-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close-btn">&times;</button>
+            <div class="modal-banner">
+                <img id="modal-img" src="" alt="Memory Media">
+                <div class="modal-banner-gradient"></div>
+                <div class="modal-banner-info">
+                    <h3 id="modal-ep-title">Episode 1: Title</h3>
+                    <span class="modal-season-tag" id="modal-season-tag">Season 1</span>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-details-grid">
+                    <div class="modal-left">
+                        <div class="modal-meta-row">
+                            <span class="match-percentage">100% Hearts</span>
+                            <span class="modal-tag-item">Award Winning</span>
+                            <span class="modal-tag-item">Emotional</span>
+                        </div>
+                        <p class="modal-story" id="modal-story">Full memory story text goes here.</p>
+                    </div>
+                    <div class="modal-right">
+                        <div class="cast-list">
+                            <span class="label">Cast:</span> Aarohi Gautam, Sibling, Mom, Dad
+                        </div>
+                        <div class="mood-list">
+                            <span class="label">Mood:</span> <span id="modal-mood">Loving</span>
+                        </div>
+                        <div class="audio-note-section hidden" id="modal-audio-section">
+                            <span class="label">Voice Note:</span>
+                            <div class="custom-voice-player">
+                                <button class="voice-play-btn" id="voice-play-btn"><i class="fa-solid fa-play"></i></button>
+                                <span class="voice-time">0:15</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GALAXY WISH DETAILS MODAL -->
+    <div id="wish-modal" class="modal-overlay hidden">
+        <div class="modal-container wish-modal-container">
+            <button class="modal-close" id="wish-close-btn">&times;</button>
+            <div class="wish-modal-header">
+                <i class="fa-solid fa-star gold-star-glowing"></i>
+                <h3 id="wish-title-header">Wish Title</h3>
+            </div>
+            <div class="wish-modal-body">
+                <p id="wish-description-text">Wish details...</p>
+                <div class="wish-blessing">"May the universe align to bring this dream to life."</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRAND FINALE FULL SCREEN CANVAS OVERLAY -->
+    <div id="finale-overlay" class="finale-overlay hidden">
+        <!-- 3-2-1 Countdown -->
+        <div id="countdown-timer" class="countdown-timer hidden">3</div>
+
+        <!-- Star Constellation Canvas -->
+        <canvas id="stars-canvas" class="stars-canvas"></canvas>
+
+        <!-- Final Name Spell Text -->
+        <div id="finale-message-container" class="finale-message-container hidden">
+            <h2 id="star-spelled-name" class="star-spelled-name">AAROHI</h2>
+            
+            <!-- Dynamic Glowing Family Wishes Card -->
+            <div class="finale-wish-card theme-brother">
+                <div class="wish-author-badge" id="wish-author">From Brother</div>
+                <p id="emotional-quote" class="emotional-quote">"Out of billions of people in this world, you will always be my favorite sister."</p>
+            </div>
+            
+            <h1 id="happy-birthday-txt" class="happy-birthday-txt">Happy Birthday Aarohi ❤️</h1>
+        </div>
+
+        <!-- Sibling slideshow overlay -->
+        <div id="finale-slideshow" class="finale-slideshow hidden">
+            <div class="slide-card active">
+                <img src="assets/childhood_1.jpg" alt="Slide 1">
+                <p>Your journey is a block of stars, lighting up our lives.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/childhood_2.jpg" alt="Slide 2">
+                <p>Every milestone you hit makes us stand tall and proud.</p>
+            </div>
+
+            <div class="slide-card">
+                <img src="assets/school_1.jpg" alt="Slide 4">
+                <p>A sweet little toddler looking at the world with big bright eyes!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/childhood_two_girls.jpg" alt="Slide 5">
+                <p>Double the smiles, double the childhood warmth.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/childhood_gathering.jpg" alt="Slide 6">
+                <p>The star of every celebration, wearing your tiara like a queen.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/aadhaar_card.png" alt="Slide 7">
+                <p>Officially certified Aarohi Gautam since June 5, 2009! 🕵️‍♀️</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/mom_aarohi_2016.png" alt="Slide 8">
+                <p>School days memories: Aarohi and Mom together in 2016.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/childhood_2019.jpg" alt="Slide 9">
+                <p>Nostalgic memories of quiet afternoons and cozy rooms.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_glasses.jpg" alt="Slide 10">
+                <p>Growing into a bright, confident, and creative person.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/school_sports_trophy.jpg" alt="Slide 11">
+                <p>Striving for greatness and standing tall on the podium!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/school_2.png" alt="Slide 12">
+                <p>Always cheering, bringing high spirits and joy to the team!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/school_holi_bus.jpg" alt="Slide 13">
+                <p>Uniform days: school bus Holi color check-in! 🚌🎨</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/school_holi_mirror.jpg" alt="Slide 14">
+                <p>Mirror selfie: showing off the beautiful colors of school memories!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/school_holi.jpg" alt="Slide 15">
+                <p>Spreading colorful vibes and laughter wherever you go!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_dimple_smile.png" alt="Slide 16">
+                <p>Slaying with that sweet, classic dimple smile. 😊</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_class10_sunglasses.jpg" alt="Slide 17">
+                <p>Class 10 vibes: cool shades, big dreams, absolute slay! 😎</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_lookout.jpg" alt="Slide 18">
+                <p>Standing on the edge of the world, ready to conquer the future.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/beach_trip.jpg" alt="Slide 19">
+                <p>Sunny shores, vacation hats, and peaceful waves.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/stupa_travel.jpg" alt="Slide 20">
+                <p>Travel diaries: exploring peaceful sights with Dad.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/family_restaurant.jpg" alt="Slide 21">
+                <p>Warm family dinners and restaurant selfies filled with smiles.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/mom_aarohi_holi.png" alt="Slide 22">
+                <p>Holi selfies: colorful fun and sweet bonds with Mom!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/family_holi_selfie.png" alt="Slide 23">
+                <p>The whole family wrapped in colors and joy!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/sibling_restaurant_1.png" alt="Slide 24">
+                <p>No matter the age gap, you are the ultimate anchor.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/sibling_restaurant_2.jpg" alt="Slide 25">
+                <p>Sibling laughter is the best soundtrack in the world!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/sibling_composite.png" alt="Slide 26">
+                <p>Always together, through bunny ears and funny faces.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/birthday_sibling_smear.png" alt="Slide 27">
+                <p>Sibling birthday cake battles: double the mess, double the love!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/birthday_cake_peace.jpg" alt="Slide 28">
+                <p>Sweet peace signs and cake cream faces!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/birthday_cake_1.png" alt="Slide 29">
+                <p>A sweet celebration today, entering adulthood tomorrow!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/birthday_cake_2.png" alt="Slide 30">
+                <p>May your laughter always echo, as bright as it is today.</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/birthday_cake_17.png" alt="Slide 31">
+                <p>Officially 17! Aarohi's sweet seventeen birthday cake! 🎂</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_car_selfie.png" alt="Slide 32">
+                <p>Car rides: cute poses and heart filters!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_funny_face.png" alt="Slide 33">
+                <p>Funny tongue-out faces because Kittu is the absolute best!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_tilted_smile.png" alt="Slide 34">
+                <p>Keep shining bright, Kittu. The universe has your back! 🌟</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/teen_ethnic_dress.jpg" alt="Slide 35">
+                <p>Dressed up like a queen, stepping into a beautiful new year!</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/birthday_girl.jpg" alt="Slide 36">
+                <p>Happy 17th Birthday, Aarohi! We love you so much! ❤️</p>
+            </div>
+            <div class="slide-card">
+                <img src="assets/sister_sunglasses.png" alt="Slide 37">
+                <p>Here's to sweet seventeen and beyond! 💫</p>
+            </div>
+            <button class="btn btn-close-finale" id="close-finale-btn">Replay Series</button>
+        </div>
+    </div>
+
+    <!-- RSVP MODAL (Netflix Sign-in Clone) -->
+    <div id="rsvp-modal" class="modal-overlay hidden">
+        <div class="rsvp-modal-card">
+            <button class="modal-close" id="rsvp-close-btn">&times;</button>
+            <h2 class="rsvp-title">Get Your Ticket</h2>
+            <form id="rsvp-form" onsubmit="handleRSVPSubmit(event)">
+                <div class="input-group">
+                    <input type="text" id="rsvp-name" required placeholder=" ">
+                    <label for="rsvp-name">Your Name</label>
+                </div>
+                
+                <div class="input-group select-group">
+                    <select id="rsvp-attending" required onchange="handleAttendingChange(this)">
+                        <option value="yes" selected>Yes, I'm attending! 🍿</option>
+                        <option value="no">Sorry, I can't make it 😢</option>
+                    </select>
+                    <label for="rsvp-attending">Attendance</label>
+                </div>
+                
+                <div class="input-group select-group" id="guests-group">
+                    <select id="rsvp-guests">
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4+ People</option>
+                    </select>
+                    <label for="rsvp-guests">Total Guests</label>
+                </div>
+                
+                <div class="input-group">
+                    <textarea id="rsvp-message" required placeholder=" " rows="3"></textarea>
+                    <label for="rsvp-message">Birthday Blessing / Wish</label>
+                </div>
+                
+                <button type="submit" class="btn-rsvp-submit">Confirm Attendance</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script file -->
+    <script src="app.js"></script>
+</body>
+</html>
